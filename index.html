@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOUND PROOF</title>
+<meta name="description" content="Drop in a song, pick a passage and a palette, and download the poster of its sound as a PNG.">
+<meta property="og:title" content="SOUND PROOF">
+<meta property="og:description" content="Turn a passage of music into a poster.">
+<meta property="og:image" content="https://saulofilho.github.io/SOUND-PROOF/docs/poster.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23050612' d='M0 0h16v16H0z'/><path fill='%23ffa95c' d='M2 10h4v2H2zM6 7h4v2H6zM10 4h4v2h-4z'/><path fill='%231f5cff' d='M2 6h4v1H2zM6 3h4v1H6zM10 12h4v1h-4z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>SOUND PROOF</h1>
+  <p id="musica" aria-live="polite"></p>
+  <label class="botao" for="arquivo">Open a song</label>
+  <input id="arquivo" type="file" accept="audio/*,video/mp4,.mp3,.wav,.flac,.m4a,.ogg,.aiff">
+</header>
+
+<main>
+  <section id="palco" aria-label="Picture of the sound">
+    <div id="quadro">
+      <canvas id="arte" role="img" aria-label="Spectrogram of the chosen passage"></canvas>
+      <i id="agulha" hidden></i>
+    </div>
+  </section>
+
+  <form id="controles" onsubmit="return false">
+    <fieldset>
+      <legend>Palette</legend>
+      <div id="paletas"></div>
+    </fieldset>
+    <fieldset>
+      <legend>Format</legend>
+      <div id="formatos"></div>
+    </fieldset>
+    <fieldset class="ajustes">
+      <legend>Adjust</legend>
+      <label>Detail <output id="vDetalhe"></output><input id="detalhe" type="range" min="35" max="110" value="75"></label>
+      <label>Lowest pitch <output id="vGrave"></output><input id="grave" type="range" min="0" max="100" value="50"></label>
+      <label>Highest pitch <output id="vAgudo"></output><input id="agudo" type="range" min="0" max="100" value="82"></label>
+    </fieldset>
+    <button id="baixar" class="botao cheio" type="button">Download poster as PNG</button>
+  </form>
+
+  <section id="trecho" aria-label="Passage of the song">
+    <button id="tocar" class="botao" type="button">Play</button>
+    <div id="onda">
+      <canvas id="ondaDesenho" aria-hidden="true"></canvas>
+      <div id="selecao">
+        <span id="pegaIni" class="pega" role="slider" tabindex="0" aria-label="Start of the passage"></span>
+        <span id="pegaFim" class="pega" role="slider" tabindex="0" aria-label="End of the passage"></span>
+      </div>
+    </div>
+    <div class="tempos">
+      <label>Start <input id="tIni" inputmode="decimal" autocomplete="off"></label>
+      <label>End <input id="tFim" inputmode="decimal" autocomplete="off"></label>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p id="estado" role="status"></p>
+  <p>Examples: <button type="button" class="link" data-ex="accordion">accordion</button> <button type="button" class="link" data-ex="full-band">full band</button></p>
+  <p>Your music never leaves your computer.</p>
+</footer>
+<div id="soltar" hidden>Drop the song here</div>
+<script src="app.js"></script>
+</body>
+</html>
